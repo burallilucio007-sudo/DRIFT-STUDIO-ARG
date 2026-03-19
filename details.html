@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRODUCT_DETAILS | DRIFT STUDIO</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Inter:wght@400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+</head>
+<body style="background: #0D0D0D; color: white; overflow-x: hidden;">
+
+    <!-- Pill Navigation (Persistent) -->
+    <header class="header-pill-container" style="position: fixed; top: 1.5rem; left: 50%; transform: translateX(-50%); z-index: 2000;">
+        <nav class="pill-nav">
+             <a href="index.html" class="logo-box">DRIFT_STUDIO</a>
+             <ul class="nav-links">
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="shop.html" class="active">SHOP</a></li>
+                <li><a href="index.html#about">ABOUT</a></li>
+             </ul>
+        </nav>
+    </header>
+
+    <main class="detail-page-centered" style="padding-top: 10rem;">
+        <div id="productContent" class="product-container-full">
+            <!-- Dynamic Content -->
+        </div>
+
+        <section class="related-minimal centered">
+            <span class="mono">EXPLORE_MORE</span>
+            <h2>OTHER PIECES</h2>
+            <div style="margin-top: 3rem;">
+                <a href="shop.html" class="btn-large">BACK TO SHOP</a>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const products = {
+            1: { name: "HOODIE [CHOCO]", price: "$42.500", imgs: ["assets/hoodie_brown.png", "assets/hero.png", "assets/detail.png"], mat: "400G_COTTON", tag: "HOT_DROP", desc: "Heavyweight Boxy Fit. Algodón rústico de alta densidad." },
+            2: { name: "BAGGY [CHARCOAL]", price: "$38.900", imgs: ["assets/drift_baggy_jeans_textured_1773895260344.png", "assets/drift_jeans_light_wash_1773895309188.png", "assets/drift_pants_charcoal_stitching_1773895338515.png"], mat: "14OZ_DENIM", tag: "DENIM", desc: "Corte Oversize extremo. Denim pesado pre-lavado." },
+            3: { name: "HOODIE [FOREST]", price: "$42.500", imgs: ["assets/drift_hoodie_forest_green_1773895246267.png", "assets/drift_cargo_pants_forest_green_1773895368929.png", "assets/detail.png"], mat: "400G_COTTON", tag: "CORE", desc: "Color de temporada Forest Green. Estructura rígida." },
+            4: { name: "TEE [CHARCOAL]", price: "$24.000", imgs: ["assets/tee_charcoal.png", "assets/hoodie_black.png", "assets/hero.png"], mat: "280G_JERSEY", tag: "ESSENTIAL", desc: "Remera de alto gramaje. Cuello cerrado." },
+            5: { name: "HOODIE [SLATE]", price: "$42.500", imgs: ["assets/drift_hoodie_slate_blue_1773895276966.png", "assets/drift_fleece_jacket_brown_1773895323914.png", "assets/hero.png"], mat: "400G_COTTON", tag: "WINTER_24", desc: "Color pizarra. Estructura premium." },
+            6: { name: "TEE [CHOCO]", price: "$24.000", imgs: ["assets/tee_brown.png", "assets/hoodie_brown.png", "assets/hero.png"], mat: "280G_JERSEY", tag: "CLEAN", desc: "Remera Boxy Fit. Algodón premium." },
+            7: { name: "CARGO [FOREST]", price: "$45.000", imgs: ["assets/drift_cargo_pants_forest_green_1773895368929.png", "assets/drift_hoodie_forest_green_1773895246267.png", "assets/hero.png"], mat: "HEAVY_TWILL", tag: "UTILITY", desc: "Pantalón cargo multibolsillos." },
+            8: { name: "FLEECE [BROWN]", price: "$52.000", imgs: ["assets/drift_fleece_jacket_brown_1773895323914.png", "assets/hoodie_brown.png", "assets/hero.png"], mat: "POLAR_TECH", tag: "PREMIUM", desc: "Chaqueta de abrigo polar premium." }
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get('id') || 1;
+        const p = products[id] || products[1];
+
+        const container = document.getElementById('productContent');
+        container.innerHTML = `
+            <div class="detail-reveal" style="display:flex; flex-direction:column; align-items:center; text-align:center;">
+                <span class="location glow-pulse" style="display:block; margin-bottom:1rem; opacity:0.6; font-size:0.8rem;">TAG: ${p.tag} // DNA: ${p.mat}</span>
+                <h1 class="centered-title" style="margin-top:0;">${p.name}</h1>
+                
+                <div class="product-film-roll-container">
+                    <div class="side-peek left-arrow" onclick="prevSlide()">
+                        <img id="prevImg" src="${p.imgs[2]}" alt="Prev">
+                    </div>
+                    
+                    <div class="main-image-focal">
+                        <img id="mainImg" src="${p.imgs[0]}" alt="${p.name}">
+                    </div>
+
+                    <div class="side-peek right-arrow" onclick="nextSlide()">
+                        <img id="nextImg" src="${p.imgs[1]}" alt="Next">
+                    </div>
+                </div>
+
+                <div class="product-info-centered">
+                    <div class="price-big glow-pulse" style="margin-top:2rem;">${p.price}</div>
+                    <p class="description-centered" style="margin-bottom:3rem;">${p.desc}</p>
+                    
+                    <div class="size-selector-centered">
+                        <span class="mono">SELECT SIZE:</span>
+                        <div class="size-grid">
+                            <div class="size-box">S</div>
+                            <div class="size-box">M</div>
+                            <div class="size-box active">L</div>
+                            <div class="size-box">XL</div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 4rem;">
+                        <button class="btn-large" style="width: 100vw; max-width: 400px; padding: 1.5rem;">AÑADIR AL CARRITO [DROP_01]</button>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        let currentIdx = 0;
+        const mainImg = document.getElementById('mainImg');
+        const prevImg = document.getElementById('prevImg');
+        const nextImg = document.getElementById('nextImg');
+
+        function updateSlider(dir) {
+            gsap.to("#mainImg", { opacity: 0, x: dir * 50, duration: 0.3, onComplete: () => {
+                mainImg.src = p.imgs[currentIdx];
+                prevImg.src = p.imgs[(currentIdx + 2) % 3];
+                nextImg.src = p.imgs[(currentIdx + 1) % 3];
+                gsap.fromTo("#mainImg", { opacity: 0, x: dir * -50 }, { opacity: 1, x: 0, duration: 0.6, ease: "power2.out" });
+            }});
+        }
+
+        window.nextSlide = () => { currentIdx = (currentIdx + 1) % 3; updateSlider(1); };
+        window.prevSlide = () => { currentIdx = (currentIdx + 2) % 3; updateSlider(-1); };
+
+        // Entrance
+        gsap.from(".main-image-focal img", { opacity: 0, scale: 0.9, duration: 1.5, ease: "power3.out" });
+        gsap.from(".centered-title", { opacity: 0, y: 30, delay: 0.3 });
+    </script>
+
+    <style>
+        .product-film-roll-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            position: relative;
+            margin: 3rem 0;
+            padding: 0 5vw;
+        }
+        .main-image-focal {
+            width: 100%;
+            max-width: 600px; /* Reduced for side visibility */
+            aspect-ratio: 1/1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+        .main-image-focal img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 40px;
+            box-shadow: 0 40px 80px -20px rgba(0,0,0,0.6);
+        }
+        .side-peek {
+            position: absolute;
+            width: 28vw;
+            max-width: 250px;
+            aspect-ratio: 1/1;
+            opacity: 0.35;
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 5;
+            filter: grayscale(0.5);
+        }
+        .side-peek:hover { opacity: 0.8; filter: grayscale(0); transform: translateY(-50%) scale(1.05); }
+        .side-peek img { width: 100%; height: 100%; object-fit: cover; border-radius: 40px; }
+        .left-arrow { left: 2vw; }
+        .right-arrow { right: 2vw; }
+        
+        .centered-title {
+            font-size: 10vw;
+            text-transform: uppercase;
+            letter-spacing: -0.05em;
+            font-family: var(--display);
+            z-index: 100;
+        }
+
+        @media (max-width: 768px) {
+            .side-peek { display: none; }
+            .centered-title { font-size: 15vw; }
+        }
+    </style>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRIFT STUDIO | Built in Paraná, AR.</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Inter:wght@400;500;600;700&family=Space+Mono&family=Permanent+Marker&display=swap"
+        rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Pill Navigation (Header) -->
+    <header class="header-pill-container reveal">
+        <nav class="pill-nav">
+            <a href="index.html" class="logo-box">DRIFT_STUDIO</a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">HOME</a></li>
+                <li><a href="shop.html">SHOP</a></li>
+                <li><a href="#about">ABOUT</a></li>
+                <li><a href="#search" class="material-symbols-outlined">search</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- GSAP Brand Reveal Hero -->
+        <section class="hero-reveal">
+            <div class="brand-animation-wrap">
+                <div class="brand-title" id="brandTitle">
+                    <span class="char">D</span>
+                    <span class="char">R</span>
+                    <span class="char">I</span>
+                    <span class="char">F</span>
+                    <span class="char">T</span>
+                    <span class="char studio">STUDIO</span>
+                </div>
+                <div class="hero-sub mono reveal" style="margin-top: 2vw; opacity: 0.4;">[DROP_01_REVEAL_SYSTEM_60%]
+                </div>
+            </div>
+
+            <div class="graffiti-text" style="top: 10%; left: 5%; color: rgba(255,255,255,0.15); z-index: 1;">ONE</div>
+            <div class="graffiti-text" style="top: 50%; left: 50%; transform: translate(-50%, -50%); width: 100%; text-align: center; color: rgba(255,255,255,0.2); z-index: 1;">COLLECTION_</div>
+        </section>
+
+        <!-- 🏷️ SCARCITY LINE (Fine Marquee) -->
+        <section class="scarcity-line">
+            <div class="marquee">
+                <div>
+                    <span>COLLECCIONES_UNICAS</span> <span>PRENDAS_LIMITADAS</span> <span>NO_RESTOCKS</span> <span>DESIGNED_IN_PARANÁ</span> <span>SERIE_NUMERADA</span>
+                </div>
+                <div>
+                    <span>COLLECCIONES_UNICAS</span> <span>PRENDAS_LIMITADAS</span> <span>NO_RESTOCKS</span> <span>DESIGNED_IN_PARANÁ</span> <span>SERIE_NUMERADA</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Origin Section (Paraná) - Reorganized Centered -->
+        <section id="about" class="origin-section centered">
+            <div class="origin-header reveal">
+                <span class="location glow-pulse">LOCATION: PARANÁ, ENTRE RÍOS</span>
+                <h2>NACIDOS EN EL <br> LITORAL.</h2>
+            </div>
+
+            <div class="origin-grid-centered reveal">
+                <div class="origin-image-wrap side">
+                    <img src="assets/hoodie_brown.png" alt="Drift Texture">
+                </div>
+                <div class="origin-image-wrap main">
+                    <img src="assets/hero.png" alt="Paraná Streetwear Culture">
+                </div>
+                <div class="origin-image-wrap side">
+                    <img src="assets/detail.png" alt="Drift Detail">
+                </div>
+            </div>
+
+            <div class="origin-content-centered reveal">
+                <p>DRIFT STUDIO nace en las calles de <span class="glow-pulse highlight">Paraná</span>. Una propuesta que mezcla la crudeza urbana con la sofisticación del diseño contemporáneo.</p>
+                <div style="margin-top: 3rem; display: flex; gap: 2rem; justify-content: center;">
+                    <div class="stat">
+                        <span class="mono">DNA</span>
+                        <div style="font-weight: 800; font-size: 1.2rem;">400G_COTTON</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to ACTION Shop -->
+        <section class="cta-full">
+            <h3 class="reveal">UNA NUEVA <br> PERSPECTIVA <br> DEL COMFORT.</h3>
+            <a href="shop.html" class="btn-large reveal">ENTER THE SHOP</a>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer style="padding: 5rem 4rem; background: #000; text-align: center;">
+        <span class="mono">DRIFT
+            — DESIGNED_IN_PARANÁ</span>
+    </footer>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        const timeline = gsap.timeline();
+        timeline.fromTo(".char",
+            { opacity: 0, y: 100, scale: 2, filter: "blur(20px)" },
+            {
+                opacity: 1,
+                y: 0,
+                scale: 1,
+                filter: "blur(0px)",
+                duration: 1.2,
+                stagger: { each: 0.1, from: "center" },
+                ease: "expo.out"
+            }
+        );
+
+        timeline.from(".char.studio", {
+            letterSpacing: "2vw",
+            duration: 1.5,
+            ease: "power4.out"
+        }, "-=0.5");
+
+        // Ensure STUDIO is bold and visible
+        gsap.set(".char.studio", { opacity: 1, visibility: "visible" });
+
+        // 💡 FLASH EFFECT
+        const hero = document.querySelector('.hero-reveal');
+        function createFlash() {
+            const flash = document.createElement('div');
+            flash.className = 'light-flash';
+            flash.style.left = `${Math.random() * window.innerWidth}px`;
+            flash.style.top = `${Math.random() * window.innerHeight}px`;
+            hero.appendChild(flash);
+            setTimeout(() => flash.remove(), 1200);
+        }
+        setInterval(createFlash, 1200);
+
+        // Parallax
+        gsap.to(".graffiti-text", {
+            y: -50,
+            scrollTrigger: { trigger: "body", start: "top top", end: "bottom bottom", scrub: 2 }
+        });
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            gsap.fromTo(el, { opacity: 0, y: 40 }, {
+                opacity: 1, y: 0, duration: 1.2,
+                scrollTrigger: { trigger: el, start: "top 85%" }
+            });
+        });
+    </script>
+</body>
+
+</html>

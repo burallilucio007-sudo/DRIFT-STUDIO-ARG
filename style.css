@@ -1,0 +1,507 @@
+:root {
+    --black: #0D0D0D;
+    --charcoal: #141414;
+    --gray-dark: #222222;
+    --white: #FFFFFF;
+    --ivory: #F2E8DF;
+    --chocolate: #32261E;
+    --forest: #3B5249;
+    --slate: #4E5D6C;
+    --sans: 'Inter', sans-serif;
+    --display: 'Montserrat', sans-serif;
+    --mono: 'Space Mono', monospace;
+    --graffiti: 'Permanent Marker', cursive;
+    --transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: crosshair;
+}
+
+body {
+    background-color: var(--black);
+    color: var(--white);
+    font-family: var(--sans);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.mono {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    opacity: 0.5;
+}
+
+/* 💊 PILL NAVIGATION */
+.header-pill-container {
+    position: fixed;
+    top: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: auto;
+    z-index: 2000;
+}
+
+.pill-nav {
+    display: flex;
+    align-items: center;
+    background: rgba(26, 26, 26, 0.85);
+    backdrop-filter: blur(20px);
+    padding: 0.6rem 2rem;
+    border-radius: 100px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    gap: 2rem;
+}
+
+.logo-box {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: 1rem;
+    text-decoration: none;
+    color: var(--white);
+    padding-right: 1.5rem;
+    border-right: 1px solid rgba(255,255,255,0.1);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--white);
+    font-size: 0.75rem;
+    font-weight: 800;
+    font-family: var(--display);
+    opacity: 0.6;
+    transition: var(--transition);
+}
+
+.nav-links a:hover, .nav-links a.active {
+    opacity: 1;
+}
+
+/* 🎨 BRAND REVEAL HERO (gsap) */
+.hero-reveal {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: #000;
+    overflow: hidden;
+}
+
+.brand-animation-wrap {
+    text-align: center;
+    z-index: 10;
+}
+
+.char {
+    display: inline-block;
+    font-family: var(--display);
+    font-size: 12vw;
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1;
+    color: var(--white);
+    opacity: 0;
+}
+
+.char.studio {
+    font-size: 2vw;
+    font-family: var(--mono);
+    display: block;
+    margin-top: -1vw;
+    letter-spacing: 0.5vw;
+    color: var(--forest);
+    opacity: 1; /* Always visible */
+}
+
+/* 🖌️ GRAFFITI ELEMENTS */
+.graffiti-text {
+    font-family: var(--graffiti);
+    position: absolute;
+    font-size: 15vw;
+    color: rgba(255,255,255,0.03);
+    z-index: 0;
+    pointer-events: none;
+    text-transform: uppercase;
+}
+
+/* 💡 LIGHT FLASH EFFECT (Glimmers) */
+.light-flash {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    filter: blur(2px) drop-shadow(0 0 15px white);
+    animation: flashBurst 1.2s ease-out forwards;
+    z-index: 5;
+    pointer-events: none;
+}
+
+@keyframes flashBurst {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(50); opacity: 0.8; }
+    100% { transform: scale(100); opacity: 0; }
+}
+
+/* 🏷️ SCARCITY LINE (Fine Marquee) */
+.scarcity-line {
+    background: var(--chocolate);
+    overflow: hidden;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.scarcity-line .marquee {
+    display: flex;
+    flex-shrink: 0;
+    animation: marqueeSlide 30s linear infinite;
+    gap: 0;
+}
+
+.scarcity-line .marquee div {
+    display: flex;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--white);
+    padding: 0;
+    flex-shrink: 0;
+}
+
+.scarcity-line .marquee span {
+    padding: 0 4rem;
+}
+
+@keyframes marqueeSlide {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* 🏢 ORIGIN SECTION - Centered & Reorganized */
+.origin-section.centered {
+    padding: 15rem 4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6rem;
+}
+
+.origin-header h2 {
+    font-family: var(--display);
+    font-size: 6vw;
+    font-weight: 900;
+    line-height: 0.9;
+    margin-top: 2rem;
+}
+
+.origin-grid-centered {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    width: 100%;
+}
+
+.origin-image-wrap {
+    background: var(--charcoal);
+    border-radius: 40px;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.origin-image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1);
+    transition: var(--transition);
+}
+
+.origin-image-wrap:hover img {
+    filter: grayscale(0);
+    transform: scale(1.05);
+}
+
+.origin-image-wrap.main {
+    flex: 1.5;
+    aspect-ratio: 1/1;
+}
+
+.origin-image-wrap.side {
+    flex: 1;
+    aspect-ratio: 4/5;
+    opacity: 0.4;
+}
+
+.origin-content-centered p {
+    font-size: 1.5rem;
+    max-width: 800px;
+    margin: 0 auto;
+    opacity: 0.6;
+}
+
+.glow-pulse {
+    color: var(--forest);
+    font-weight: 900;
+}
+
+.glow-pulse.highlight {
+    font-size: inherit;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    opacity: 1; /* Solid visibility */
+}
+
+/* 🏷️ MARKETING SECTIONS */
+.cta-full {
+    height: 80vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem;
+}
+
+.cta-full h3 {
+    font-family: var(--display);
+    font-size: 6vw;
+    font-weight: 900;
+    margin-bottom: 3rem;
+    line-height: 1;
+}
+
+.btn-large {
+    padding: 1.5rem 4rem;
+    background: var(--white);
+    color: var(--black);
+    text-decoration: none;
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: 1.2rem;
+    border-radius: 4px;
+    transition: var(--transition);
+}
+
+.btn-large:hover {
+    background: var(--forest);
+    color: var(--white);
+}
+
+/* 🛍️ PRODUCT DETAIL - Centered Layout */
+.detail-page-centered {
+    padding-top: 12rem;
+    padding-bottom: 10rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.product-container-full {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.centered-title {
+    font-family: var(--display);
+    font-size: 4vw; /* Reduced from high vw */
+    font-weight: 900;
+    line-height: 1;
+    margin: 1.5rem 0;
+}
+
+.main-image-centered {
+    background: transparent; /* No frame */
+    width: 100%;
+    max-width: 800px;
+    aspect-ratio: 1/1;
+    margin: 5rem auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible; /* To allow shadow to breathe */
+}
+
+.main-image-centered img {
+    border-radius: 40px; /* Applied to the image itself if no container */
+    width: 90%;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 40px rgba(255,255,255,0.2)); /* White shadow to separate */
+}
+
+.price-big {
+    font-size: 3rem;
+    font-family: var(--display);
+    font-weight: 900;
+    margin: 1rem 0;
+}
+
+.description-centered {
+    max-width: 600px;
+    margin: 2rem auto;
+    font-size: 1.2rem;
+    opacity: 0.6;
+}
+
+.size-selector-centered {
+    margin: 4rem 0;
+}
+
+.size-grid {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    margin-top: 1.5rem;
+}
+
+.size-box {
+    width: 60px;
+    height: 60px;
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.size-box:hover, .size-box.active {
+    background: var(--white);
+    color: var(--black);
+    border-color: var(--white);
+}
+
+.related-minimal.centered {
+    padding: 10rem 4rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    width: 100%;
+}
+
+.related-minimal h2 {
+    font-family: var(--display);
+    font-size: 3rem;
+    margin-top: 1rem;
+}
+
+/* 🛍️ SHOP PAGE - Centered Header */
+.shop-header-centered {
+    padding: 12rem 4rem 4rem;
+    text-align: center;
+}
+
+.shop-header-centered h1 {
+    font-family: var(--display);
+    font-size: 6vw; /* Reduced from 8vw */
+    line-height: 1;
+    font-weight: 900;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 6rem;
+    padding: 4rem;
+}
+
+.product-card {
+    position: relative;
+    transition: var(--transition);
+}
+
+.product-img-wrapper {
+    background: transparent;
+    aspect-ratio: 1/1; /* Back to Square */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.2rem; /* Even closer to the info */
+    border-radius: 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+.product-img-wrapper::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.product-img-wrapper img {
+    border-radius: 40px;
+    width: 90%;
+    object-fit: contain;
+    transition: var(--transition);
+    z-index: 1;
+}
+
+.product-card:hover .product-img-wrapper img {
+    transform: translateY(-5px);
+}
+
+.product-card:hover .product-img-wrapper::before {
+    background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+}
+
+.product-title {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: 0.95rem; /* Reduced for refinement */
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    text-align: center;
+    transition: var(--transition);
+}
+
+.product-card:hover .product-title {
+    color: var(--forest);
+}
+
+.product-price {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    opacity: 0.4;
+    margin-top: 0.2rem;
+    text-align: center;
+}
+
+.product-card-link-box {
+    margin-top: 0.5rem;
+    display: block;
+    text-align: center;
+}
+
+/* 📱 MOBILE */
+@media (max-width: 768px) {
+    .detail-page-centered { padding-top: 8rem; }
+    .centered-title { font-size: 10vw; }
+    .price-big { font-size: 2rem; }
+    .main-image-centered { width: 90vw; }
+    .product-title { font-size: 1rem; }
+}

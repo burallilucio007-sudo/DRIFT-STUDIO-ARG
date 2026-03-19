@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHOP | ONE COLLECTION | DRIFT STUDIO</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Inter:wght@400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+<body style="background: #0D0D0D; color: white; overflow-x: hidden;">
+
+    <!-- Pill Navigation (Persistent) -->
+    <header class="header-pill-container" style="position: fixed; top: 2rem; left: 50%; transform: translateX(-50%); z-index: 2000;">
+        <nav class="pill-nav">
+             <a href="index.html" class="logo-box">DRIFT_STUDIO</a>
+             <ul class="nav-links">
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="shop.html" class="active">SHOP</a></li>
+                <li><a href="index.html#about">ABOUT</a></li>
+             </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Centered Shop Header -->
+        <header class="shop-header-centered reveal">
+            <span class="location glow-pulse">COLLECTION_01 // ONE</span>
+            <h1>CATÁLOGO_DROPS</h1>
+            <p style="opacity: 0.5; margin-top: 2rem;">Prendas de alta densidad diseñadas en Paraná.</p>
+        </header>
+
+        <!-- Product Grid -->
+        <section class="product-grid-wrapper">
+            <div class="product-grid" id="shopGrid">
+                <!-- Products dynamically injected -->
+            </div>
+        </section>
+    </main>
+
+    <footer style="padding: 10rem 0; text-align: center; border-top: 1px solid rgba(255,255,255,0.05);">
+        <span class="mono">DRIFT STUDIO — WORLDWIDE SHIPPING — 2024</span>
+    </footer>
+
+    <script>
+        const products = [
+            { id: 1, name: "HOODIE [CHOCO]", price: "$42.500", img: "assets/hoodie_brown.png", tag: "HOT_DROP" },
+            { id: 2, name: "BAGGY [CHARCOAL]", price: "$38.900", img: "assets/drift_baggy_jeans_textured_1773895260344.png", tag: "DENIM" },
+            { id: 3, name: "HOODIE [FOREST]", price: "$42.500", img: "assets/drift_hoodie_forest_green_1773895246267.png", tag: "CORE" },
+            { id: 4, name: "TEE [CHARCOAL]", price: "$24.000", img: "assets/tee_charcoal.png", tag: "ESSENTIAL" },
+            { id: 5, name: "HOODIE [SLATE]", price: "$42.500", img: "assets/drift_hoodie_slate_blue_1773895276966.png", tag: "WINTER_24" },
+            { id: 6, name: "TEE [CHOCO]", price: "$24.000", img: "assets/tee_brown.png", tag: "CLEAN" },
+            { id: 7, name: "CARGO [FOREST]", price: "$45.000", img: "assets/drift_cargo_pants_forest_green_1773895368929.png", tag: "UTILITY" },
+            { id: 8, name: "FLEECE [BROWN]", price: "$52.000", img: "assets/drift_fleece_jacket_brown_1773895323914.png", tag: "PREMIUM" }
+        ];
+
+        const grid = document.getElementById('shopGrid');
+        products.forEach(p => {
+            const card = document.createElement('article');
+            card.className = 'product-card reveal';
+            card.innerHTML = `
+                <div class="product-tag-pill">${p.tag}</div>
+                <div class="product-img-wrapper">
+                    <img src="${p.img}" alt="${p.name}">
+                </div>
+                <div class="product-info-block">
+                    <div class="product-title">${p.name}</div>
+                    <div class="product-price">${p.price}</div>
+                    <div class="product-card-link-box">
+                        <a href="details.html?id=${p.id}" class="mono" style="color:var(--forest); text-decoration:none; font-size:0.6rem;">[VER_DETALLES]</a>
+                    </div>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+
+        // GSAP
+        gsap.registerPlugin(ScrollTrigger);
+        document.querySelectorAll('.reveal').forEach(el => {
+            gsap.fromTo(el, { opacity: 0, y: 30 }, {
+                opacity: 1, y: 0, duration: 1,
+                scrollTrigger: { trigger: el, start: "top 90%" }
+            });
+        });
+    </script>
+    <style>
+        .product-tag-pill {
+            position: absolute; top: 1rem; right: 1rem; z-index: 10;
+            background: var(--forest); color: white; padding: 0.3rem 0.8rem;
+            font-family: var(--mono); font-size: 0.6rem; border-radius: 100px;
+        }
+        .product-info-grid {
+            display: flex; justify-content: space-between; align-items: flex-start; margin-top: 1.5rem;
+        }
+        .product-info-grid .mono {
+            color: var(--forest); text-decoration: none; font-size: 0.6rem; margin-top: 0.5rem; display: block;
+        }
+    </style>
+</body>
+</html>
